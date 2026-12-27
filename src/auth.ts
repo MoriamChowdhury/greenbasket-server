@@ -10,8 +10,7 @@ export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: [process.env.CLIENT_URL!],
   database: mongodbAdapter(db, { client }),
-  emailAndPassword: { enabled: true, minPasswordLength: 6 },
-  socialProviders: {
+emailAndPassword: { enabled: true, minPasswordLength: 6, autoSignIn: false },  socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,

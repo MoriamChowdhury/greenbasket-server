@@ -13,6 +13,12 @@ router.post("/categories", requireRole("admin"), async (req, res) => {
   res.status(201).json(await Category.create({ name: req.body?.name }));
 });
 
+router.get("/stores/mine", requireRole("manager"), async (req, res) => {
+  const store = await Store.findOne({ manager: res.locals.user.id });
+  if (!store) return void res.status(404).json({ message: "No store assigned" });
+  res.json(store);
+});
+
 router.get("/stores", async (req, res) => {
   res.json(await Store.find().select("name address"));
 });
