@@ -6,6 +6,7 @@ import catalog from "./routes/catalog.js";
 import products from "./routes/products.js";
 import upload from "./routes/upload.js";
 import cart from "./routes/cart.js";
+import orders from "./routes/orders.js";
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use("/api", catalog, products, upload);
 app.get("/api/health", (req, res) => { res.json({ ok: true }); });
 app.get("/api/me", requireRole(), (req, res) => { res.json(res.locals.user); });
 app.use("/api", catalog, products, upload, cart);
+app.use("/api", catalog, products, upload, cart, orders);
 
 app.use((req, res) => { res.status(404).json({ message: "Route not found" }); });
 
