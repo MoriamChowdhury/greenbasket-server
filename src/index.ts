@@ -11,6 +11,7 @@ import payment from "./routes/payment.js";
 import customer from "./routes/customer.js";
 import manager from "./routes/manager.js";
 import admin from "./routes/admin.js";
+import ai from "./routes/ai.js";
 
 const app = express();
 
@@ -21,7 +22,7 @@ app.use("/api", catalog, products, upload);
 app.get("/api/health", (req, res) => { res.json({ ok: true }); });
 app.get("/api/me", requireRole(), (req, res) => { res.json(res.locals.user); });
 app.use("/api", catalog, products, upload, cart);
-app.use("/api", catalog, products, upload, cart, orders, payment,customer,manager,admin);
+app.use("/api", catalog, products, upload, cart, orders, payment,customer,manager,admin,ai);
 
 app.use((req, res) => { res.status(404).json({ message: "Route not found" }); });
 
