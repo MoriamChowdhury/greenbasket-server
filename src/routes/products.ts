@@ -20,6 +20,7 @@ router.get("/products", async (req, res) => {
   if (search) filter.name = { $regex: String(search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
   if (category && isValidObjectId(category)) filter.category = category;
   if (min || max) filter.price = { $gte: Number(min) || 0, $lte: Number(max) || 1e9 };
+    if (req.query.offer) filter.discountPrice = { $gt: 0 };
   const order = sort === "price_asc" ? "price" : sort === "price_desc" ? "-price" : "-createdAt";
 
   const [products, total] = await Promise.all([
