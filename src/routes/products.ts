@@ -19,7 +19,13 @@ router.get("/products", async (req, res) => {
   const filter: Record<string, unknown> = {};
   if (search) filter.name = { $regex: String(search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
   if (category && isValidObjectId(category)) filter.category = category;
-  if (min || max) filter.price = { $gte: Number(min) || 0, $lte: Number(max) || 1e9 };
+    if (min || max) {
+    const price = { $ifNull: ["$discountPrice", "$price"] };
+    filter.$expr = { $and: [
+      { $gte: [price, Number(min) || 0] },
+      { $lte: [price, Number(max) || 1e9] },
+    ] };
+  } filter.price = { $gte: Number(min) || 0, $lte: Number(max) || 1e9 };
     if (req.query.offer) filter.discountPrice = { $gt: 0 };
   const order = sort === "price_asc" ? "price" : sort === "price_desc" ? "-price" : "-createdAt";
 
