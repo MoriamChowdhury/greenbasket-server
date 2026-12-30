@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { client, db } from "./db.js";
+import { sendResetMail } from "./mail.js";
 
 const strong = (p: string = "") => p.length >= 6 && /[A-Z]/.test(p) && /[a-z]/.test(p);
 
@@ -10,7 +11,13 @@ export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: [process.env.CLIENT_URL!],
   database: mongodbAdapter(db, { client }),
-emailAndPassword: { enabled: true, minPasswordLength: 6, autoSignIn: false },  socialProviders: {
+  emailAndPassword: {
+    enabled: true,
+    minPasswordLength: 6,
+    autoSignIn: false,
+    sendResetPassword: async ({ user, url }) => { await sendResetMail(user.email, url); },
+  },
+  socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
